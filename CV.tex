@@ -88,6 +88,23 @@
 %\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
 %\setlength{\makecvheadnamewidth}{10cm}            % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
 
+% Add date to bottom right corner
+\usepackage{eso-pic}
+\usepackage{lastpage}
+\AddToShipoutPictureFG{%
+  \AtPageLowerLeft{%
+    \raisebox{0.18in}[0pt][0pt]{%
+      \makebox[\paperwidth]{%
+        \hspace*{0.10in}%
+        {\scriptsize\color{gray}Page \thepage/\pageref*{LastPage}}%
+        \hfill
+        {\scriptsize\color{gray}Updated \today}%
+        \hspace*{0.10in}%
+      }%
+    }%
+  }%
+}
+
 % font loading
 % for luatex and xetex, do not use inputenc and fontenc
 % see https://tex.stackexchange.com/a/496643
@@ -146,7 +163,7 @@
 %\social[mastodon]{mastodon.online/@smeisler}                             % optional, remove / comment the line if not wanted
 \social[github]{Smeisler}                              % optional, remove / comment the line if not wanted
 %\social[gitlab]{jdoe}                              % optional, remove / comment the line if not wanted
-\photo[70pt][0.4pt]{assets/images/ny_pic_head.png}
+\photo[70pt][0.4pt]{assets/images/Headshot_cropped.png}
 %\quote{}                                 % optional, remove / comment the line if not wanted
 
 % bibliography adjustments (only useful if you make citations in your resume, or print a list of publications using BibTeX)
@@ -166,7 +183,7 @@
 \makeauthorsbold{Steven,Meisler}
 % ---------------------------------------------------------
 \makecvtitle
-Steven is a developmental neuroinformaticist studying white matter maturation and its role in emerging psychopathology. As a NICHD K99/R00 postdoctoral fellow at the University of Pennsylvania, he leverages large-scale datasets and advanced analytic methods to characterize white matter developmental trajectories across infancy and adolescence. His graduate work integrated multimodal neuroimaging (fMRI, DWI) with psychocognitive assessments to investigate the neural bases of reading ability, disability, and intervention in children. Beyond his primary research, Steven is an active advocate for open and reproducible science. He moderates the NeuroStars.org support forum and teaches researchers how to process neuroimaging data using open-source, state-of-the-art tools. He received his bachelor’s and master’s degrees in bioengineering from the University of Pennsylvania (2017, 2018) and his PhD in Speech and Hearing Bioscience and Technology from Harvard University (2024). \textbf{He is on the tenure-track academic job market for positions beginning fall 2027.}
+I am a developmental neuroinformaticist studying white matter maturation and its role in cognitive development and emerging psychopathology. As a NICHD K99/R00 postdoctoral fellow at the University of Pennsylvania, I leverage large-scale datasets and advanced analytic methods to characterize white matter developmental trajectories across infancy, childhood, and adolescence. My graduate work integrated multimodal neuroimaging (fMRI, DWI) with behavioral and cognitive assessments to investigate the neural bases of reading ability, disability, and intervention in children. Beyond my primary research, I am an active advocate for open and reproducible science. I moderate the NeuroStars.org support forum and teach researchers how to process neuroimaging data using open-source, state-of-the-art tools. I received my bachelor’s and master’s degrees in bioengineering from the University of Pennsylvania (2017, 2018) and PhD in Speech and Hearing Bioscience and Technology from Harvard University (2024).
 \section{Education}
 \cventry{2019--2024}{PhD in Speech and Hearing Bioscience and Technology}{Harvard University, Division of Medical Sciences}{Cambridge, MA}{}{Secondary Field in Mind, Brain \& Behavior \\ Dissertation: "White Matter Structural Correlates of Reading Abilities, Disabilities, and Intervention" - Advisor: John Gabrieli, PhD}
 \cventry{2017--2018}{MSE in Bioengineering}{University of Pennsylvania}{Philadelphia, PA}{\textit{3.79/4}}{Thesis: "Evaluating the Effect of Intracranial EEG Data Cleaning on Univariate and Multivariate Classifier Performance" - Advisor: Michael Kahana, PhD}
@@ -188,7 +205,7 @@ Steven is a developmental neuroinformaticist studying white matter maturation an
 \end{itemize}
 }
 
-\cventry{2019--2024}{PhD Candidate}{Gabrieli Lab}{MIT Brain and Cognitive Science (PI: John Gabrieli, PhD)}{NIH T32 Trainee and F31 Fellow}{
+\cventry{2019--2024}{PhD Candidate}{Gabrieli Lab}{MIT Brain and Cognitive Sciences (PI: John Gabrieli, PhD)}{NIH T32 Trainee and F31 Fellow}{
 %Detailed achievements:
 \begin{itemize}
 \item Used advanced diffusion-weighted imaging models to study white matter microstructural correlates of reading in large pediatric cohorts (> 1,000 participants).
@@ -197,21 +214,25 @@ Steven is a developmental neuroinformaticist studying white matter maturation an
 \end{itemize}
 }
 
-%\cventry{2018--2019}{Clinical Research Coordinator}{Laboratory for NeuroImaging of Coma and Consciousness}{Massachusetts General Hospital (PI: Brian Edlow, MD)}{}{
+\cventry{2018--2019}{Clinical Research Coordinator}{Laboratory for NeuroImaging of Coma and Consciousness}{Massachusetts General Hospital (PI: Brian Edlow, MD)}{}{
 %Detailed achievements:
-%\begin{itemize}
-%\item Used machine learning to test if EEG and MRI biometrics in the ICU can predict long-term recovery outcomes from traumatic brain injury.
-%\item Was responsible for screening patients, as well as submitting and maintaining regulatory documentation.
-%\end{itemize}
-%}
+\begin{itemize}
+\item Used machine learning to test if EEG and MRI biometrics in the ICU can predict long-term recovery outcomes from traumatic brain injury.
+\item Was responsible for screening patients, as well as submitting and maintaining regulatory documentation.
+\end{itemize}
+}
 
-%\cventry{2017--2018}{Graduate Research Assistant}{Computational Memory Lab}{University of Pennsylvania (PI: Michael Kahana, PhD)}{}{
+\cventry{2017--2018}{Graduate Research Assistant}{Computational Memory Lab}{University of Pennsylvania (PI: Michael Kahana, PhD)}{}{
 %Detailed achievements:
-%\begin{itemize}
-%\item Researched efficacy of various data preprocessing methods %on classification of neural activity during memory tasks
-%\item Created a Python‐based GUI that visualizes and annotates EEG signals for analysis in a multi‐site DARPA‐funded clinical study
-%\end{itemize}
-%}
+\begin{itemize}
+\item Researched efficacy of various data preprocessing methods on classification of neural activity during memory tasks.
+\item Created a Python‐based GUI that visualizes and annotates EEG signals for analysis in a multi‐site DARPA‐funded clinical study.
+\end{itemize}
+}
+
+%\newpage
+
+
 % ---------------------------------------------------------
 \section{Funding}
 \subsection{External}
@@ -233,7 +254,7 @@ Steven is a developmental neuroinformaticist studying white matter maturation an
 %\bibliography{publications}
 
 \nocite{*}
-\textit{\\ * Denotes Equal Authorship}
+\textit{\\ * Denotes Equal First Authorship; ** Denotes Equal Senior Authorship}
 \printbibliography[title=Published Articles (First Author), type=article, filter=pub_first, resetnumbers=true]
 \printbibliography[title=Articles Under Review / Revision (First Author), type=article, filter=sub_first, resetnumbers=true]
 \printbibliography[title=Published Articles (Co-Author), type=article, filter=pub_co, resetnumbers=true]
@@ -258,7 +279,7 @@ Steven is a developmental neuroinformaticist studying white matter maturation an
 \section{Honors \& Awards}
 \cvitem{2/2026-2/2028}{\textbf{Career Development Institute in Psychiatry Fellowship}, University of Pittsburgh and Stanford University}
 \cvitem{9/2025-8/2026}{\textbf{Hartwell Fellowship}, supporting early-stage biomedical research with potential to benefit children, Hartwell Foundation}
-\cvitem{9/2025-1/2026}{\textbf{ABCD-Repronim Teaching Fellow}, ReproNim: A Center for Reproducible Neuroimaging Computation}
+\cvitem{9/2025-1/2026}{\textbf{ABCD-ReproNim Teaching Fellow}, ReproNim: A Center for Reproducible Neuroimaging Computation}
 \cvitem{6/2024-06/2025}{\textbf{Reproducible Neuroimaging Fellow}, ReproNim-International Neuroinformatics Coordinating Facility (INCF)}
 \cvitem{5/2024}{\textbf{Ragnar \& Margaret Naess Award} for exceptional musical talent and commitment to performance, MIT}
 \cvitem{8/2022}{\textbf{Patrick J. McGovern Student Travel Award}, MIT}
@@ -270,13 +291,13 @@ Steven is a developmental neuroinformaticist studying white matter maturation an
 \cvitem{2015 -- 2017}{\textbf{Dean's List}, University of Pennsylvania}
 % ---------------------------------------------------------
 
-\section{Skills}
-\cvitem{\textbf{Computing}}{Python, MATLAB, Bash / Terminal, R, \LaTeX}
-\cvitem{\textbf{Methods}}{DWI, fMRI, EEG Time Series Analysis}
-\cvitem{\textbf{Other Skills}}{EPIC, REDCap, IRB, GitHub, BIDS-apps}
+%\section{Skills}
+%\cvitem{\textbf{Computing}}{Python, Bash / Terminal, R, GitHub, High-Performance Computing, \LaTeX, MATLAB}
+%\cvitem{\textbf{Methods}}{DWI, fMRI, EEG Time Series Analysis, BIDS-apps, Longitudinal/Non-linear Modeling}
+%\cvitem{\textbf{Other Skills}}{EPIC, REDCap, IRB, Jazz Vibraphone}
 % ---------------------------------------------------------
-\section{Verified Peer Reviews}
-\cvitem{-}{\textbf{\textit{Nature Methods, Proceedings of the National Academy of Sciences, Journal of Neuroscience, Imaging Neuroscience, Biological Psychiatry, NeuroImage, Brain Structure \& Function, npj Science of Learning, Neurobiology of Language, Brain Research Bulletin, Neuroinformatics, Neuropsychologia, Frontiers in Neuroscience}}}
+\section{Ad-Hoc Peer Reviewer}
+\cvitem{-}{\textit{Nature Human Behaviour, Nature Methods, Proceedings of the National Academy of Sciences, Journal of Neuroscience, Imaging Neuroscience, Biological Psychiatry, NeuroImage, Human Brain Mapping, Brain Structure \& Function, npj Science of Learning, Neurobiology of Language, Brain Research Bulletin, Neuroinformatics, Neuropsychologia}} %, Frontiers in Neuroscience
 %\cvitem{-}{\textbf{\textit{Journal of Neuroscience}}}
 %\cvitem{-}{\textbf{\textit{Biological Psychiatry}}}
 %\cvitem{-}{\textbf{\textit{NeuroImage}}}
@@ -287,7 +308,7 @@ Steven is a developmental neuroinformaticist studying white matter maturation an
 % ---------------------------------------------------------
 %\newpage
 \section{Professional \& Service Affiliations}
-\cvitem{2025--Present}{Trainee Committee, Flux Congress}
+\cvitem{2025--Present}{Trainee Committee Officer, Flux Congress}
 \cvitem{2025--Present}{Community Liaison, Open Science Special Interest Group, Organization for Human Brain Mapping}
 \cvitem{09/2024}{Promoted to Moderator, NeuroStars support forum (\url{Neurostars.org})}
 %\cvitem{2021--Present}{Member, Organization for Human Brain Mapping}
@@ -296,11 +317,18 @@ Steven is a developmental neuroinformaticist studying white matter maturation an
 \cvitem{2019--2021}{Co-Chair, Arts \& Neuroscience Cognition Task‐Force, American Congress of Rehabilitation Medicine}
 %\cvitem{2018--2019}{Member, Society for Music Perception \& Cognition}
 % ---------------------------------------------------------
-\newpage
 \section{Teaching Experience}
 \subsection{Teaching Fellow, ABCD-ReproNim Course}
 \cvitem{2025}{\textbf{ABCD-ReproNim Course}}
-Supported a virtual course on responsible and reproducible ABCD data analysis, including flipped-classroom instruction, data exercises, collaborative projects, and a project week focused on open-source neuroimaging workflows.
+Supported a hybrid course on responsible and reproducible ABCD data analysis, including flipped-classroom instruction, data exercises, collaborative projects, and an in-person hackathon week focused on open-source neuroimaging workflows.
+
+\subsection{Invited Lectures}
+\cvitem{2025}{\textbf{Howard University, BIOL 444: Neuroscience}}
+Gave a lecture on using multimodal neuroimaging to understand the cognitive processes underlying reading abilities and disabilities.
+
+\subsection{INCF-ReproNim Teaching Fellowship}
+\cvitem{2024}{\textbf{Reproducible Neuroimaging Workshop}}
+Created and led a two-day workshop on reproducible, open source, end-to-end neuroimaging workflows. Taught best practices in data curation, pre- and post-processing for functional and diffusion MRI.
 
 \subsection{Teaching Fellow, Harvard University}
 \cvitem{Falls 2021-2023}{\textbf{How Music Works: Engineering the Acoustical World}}
