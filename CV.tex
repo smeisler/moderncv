@@ -2,13 +2,17 @@
 \makeatletter
 \def\input@path{{vendor/moderncv/}{assets/fonts/fontawesome7/}}
 \makeatother
-\documentclass[12pt,legalpaper,sans]{vendor/moderncv/moderncv} %a4paper
+\documentclass[12pt,letterpaper,sans]{vendor/moderncv/moderncv}
 % SET UP BOLD NAME %
 \usepackage{xstring}
 \usepackage{etoolbox}
+\usepackage{needspace}
 \newboolean{bold}
 \newcommand{\makeauthorsbold}[1]{%
   \DeclareNameFormat{author}{%
+  \ifboolexpr{test {\ifentrytype{article}} and test {\ifkeyword{coauthor}} and test {\ifnumgreater{\value{listtotal}}{10}}}
+  {\usebibmacro{cv:compactauthor}}
+  {%
   \setboolean{bold}{false}%
     \renewcommand{\do}[1]{\expandafter\ifstrequal\expandafter{\namepartfamily}{####1}{\setboolean{bold}{true}}{}}%
     \docsvlist{#1}%
@@ -20,12 +24,46 @@
       {\expandafter\ifthenelse{\boolean{bold}}{\mkbibbold{\addcomma\addspace \namepartfamily\addcomma\addspace \namepartgiveni\addcomma\isdot}}{\addcomma\addspace \namepartfamily\addcomma\addspace \namepartgiveni\addcomma\isdot}}%
       }
     \ifthenelse{\value{listcount}<\value{liststop}}
-    {\addcomma\space}{}
+    {\addcomma\space}{}%
+  }%
   }
 }
 
 % CHANGE BIB BACKEND TO SORT BY YEAR
-\usepackage[backend=biber, style=nature, sorting=none, maxbibnames=99,defernumbers=true]{biblatex}
+\usepackage[backend=biber, style=nature, sorting=none, maxbibnames=999,defernumbers=true]{biblatex}
+% Traverse complete author lists so Meisler remains visible even in large teams.
+% Only co-authored articles with >10 authors are abbreviated: first three,
+% Meisler, the final author, and all authors marked ** for equal senior
+% authorship, in their original order. Ellipses mark gaps.
+\newcounter{cvlastauthor}
+% Expand the name field once, preserving any formatting commands within it.
+\newcommand{\ifcvequalsenior}[2]{%
+  \begingroup\expandarg
+  \IfSubStr{\namepartfamily}{**}{\endgroup#1}{\endgroup#2}%
+}
+\newbibmacro*{cv:compactauthor}{%
+  \ifnumequal{\value{listcount}}{1}{\setcounter{cvlastauthor}{0}}{}%
+  \ifboolexpr{
+    test {\ifnumless{\value{listcount}}{4}}
+    or test {\ifnumequal{\value{listcount}}{\value{listtotal}}}
+    or test {\ifdefstring{\namepartfamily}{Meisler}}
+    or test {\ifcvequalsenior}
+  }{%
+    \ifnumgreater{\value{cvlastauthor}}{0}{%
+      \addcomma\space
+      \ifnumgreater{\value{listcount}}{\numexpr\value{cvlastauthor}+1\relax}
+        {\textellipsis\addcomma\space}{}%
+    }{}%
+    \ifdefstring{\namepartfamily}{Meisler}
+      {\mkbibbold{\namepartfamily\addcomma\addspace\namepartgiveni}}
+      {\namepartfamily\addcomma\addspace\namepartgiveni}%
+    \setcounter{cvlastauthor}{\value{listcount}}%
+  }{}%
+}
+\defbibnote{cvcoauthors}{\small\itshape
+  Co-authored articles with more than 10 authors list the first three authors,
+  myself, and the senior author (including all equal senior authors marked **) in
+  original order; ellipses indicate omitted authors.}
 %\usepackage{multibib}
 \addbibresource{publications.bib}
 \defbibfilter{pub_first}{keyword=published and keyword=firstauthor}
@@ -78,11 +116,11 @@
 % character encoding
 %\usepackage[utf8]{inputenc}                       % if you are not using xelatex ou lualatex, replace by the encoding you are using
 
-% adjust the page margins
+% Letter-size market CV; keep room below the body for the contact footer.
 \usepackage[
-  left=1.06in,
-  right=1.06in,
-  top=1.15in,
+  left=0.75in,
+  right=0.75in,
+  top=0.75in,
   bottom=1.25in
 ]{geometry}
 %\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
@@ -253,11 +291,14 @@ I am a developmental neuroinformaticist studying white matter maturation and its
 %\bibliographystyle{plain}
 %\bibliography{publications}
 
+\clearpage
 \nocite{*}
-\textit{\\ * Denotes Equal First Authorship; ** Denotes Equal Senior Authorship}
+\noindent\textit{* Denotes Equal First Authorship; ** Denotes Equal Senior Authorship}\par
 \printbibliography[title=Published Articles (First Author), type=article, filter=pub_first, resetnumbers=true]
 \printbibliography[title=Articles Under Review / Revision (First Author), type=article, filter=sub_first, resetnumbers=true]
-\printbibliography[title=Published Articles (Co-Author), type=article, filter=pub_co, resetnumbers=true]
+\printbibliography[title=Published Articles (Co-Author), type=article, filter=pub_co, resetnumbers=true, prenote=cvcoauthors]
+% Keep this heading with its first article instead of stranding it on page 4.
+\Needspace{6\baselineskip}
 \printbibliography[title=Articles Under Review / Revision (Co-Author), type=article, filter=sub_co, resetnumbers=true]
 
 % ---------------------------------------------------------
@@ -276,6 +317,8 @@ I am a developmental neuroinformaticist studying white matter maturation and its
 
 
 % ---------------------------------------------------------
+% Keep the closing sections together on dedicated pages in the market CV.
+\clearpage
 \section{Honors \& Awards}
 \cvitem{2/2026-2/2028}{\textbf{Career Development Institute in Psychiatry Fellowship}, University of Pittsburgh and Stanford University}
 \cvitem{9/2025-8/2026}{\textbf{Hartwell Fellowship}, supporting early-stage biomedical research with potential to benefit children, Hartwell Foundation}
@@ -317,6 +360,7 @@ I am a developmental neuroinformaticist studying white matter maturation and its
 \cvitem{2019--2021}{Co-Chair, Arts \& Neuroscience Cognition Task‐Force, American Congress of Rehabilitation Medicine}
 %\cvitem{2018--2019}{Member, Society for Music Perception \& Cognition}
 % ---------------------------------------------------------
+\clearpage
 \section{Teaching Experience}
 \subsection{Teaching Fellow, ABCD-ReproNim Course}
 \cvitem{2025}{\textbf{ABCD-ReproNim Course}}
